@@ -508,8 +508,12 @@ func _preview_victim(index: int) -> void:
 			"%s has already been called this shift. The number stays on the list." % str(victim.get("name", "Unknown")),
 			TextStyle.COLOR_NARRATION)])
 	else:
+		# Some names on the list end in an initial and its period ("Maria S.").
+		var card_for := "Card for %s" % str(victim.get("name", "Unknown"))
+		if not card_for.ends_with("."):
+			card_for += "."
 		_queue_beats([TextStyle.system(TextStyle.MARK_SCENE,
-			"Card for %s. Click the name again to dial." % str(victim.get("name", "Unknown")),
+			"%s Click the name again to dial." % card_for,
 			TextStyle.COLOR_NARRATION)])
 	_sync_choice_buttons()
 	_refresh_ui()

@@ -543,7 +543,12 @@ func _unhandled_input(event: InputEvent) -> void:
 				_close_stop()
 			return
 		if event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel"):
-			_close_stop()
+			# A sign still typing shows the rest, note and all; the next press
+			# steps away.
+			if inspect_panel.is_typing():
+				inspect_panel.finish_typing()
+			else:
+				_close_stop()
 			get_viewport().set_input_as_handled()
 		return
 

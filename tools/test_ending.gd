@@ -227,12 +227,18 @@ func _test_verdict_reaches_the_ending() -> void:
 		"a sharp reading is stated in the ending itself, not just the scorecard")
 	_check(view.outcome_note.text.contains(str(view.HOTLINE_LINE)) and str(view.HOTLINE_LINE).contains("1326"),
 		"a closing screen says where to report a scam")
+	_check(view.is_typing() and view.outcome_note.visible_ratio < 1.0, "a closing screen types its verdict in")
+	view.finish_typing()
+	_check(not view.is_typing() and view.outcome_note.visible_ratio == 1.0,
+		"and hurrying it shows all of it, hotline included")
 	await _close(view)
 
 	# A mid-case summary is not the end of a run.
 	var midcase := await _open("success")
 	_check(not midcase.outcome_note.text.contains(str(midcase.HOTLINE_LINE)),
 		"a mid-case summary does not carry the hotline")
+	_check(not midcase.is_typing() and midcase.outcome_note.visible_ratio == 1.0,
+		"and it is shown whole - it comes up after every interview")
 	await _close(midcase)
 
 

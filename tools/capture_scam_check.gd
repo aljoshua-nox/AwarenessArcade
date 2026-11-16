@@ -126,6 +126,9 @@ func _run() -> void:
 	SessionState.investigation_person_name = "Elena Cruz"
 	SessionState.investigation_outcome = "full_takedown"
 	view = await _open(END_SCENE)
+	view.finish_typing()
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
 	_save("ending_after_check")
 	await _close(view)
 

@@ -324,6 +324,26 @@ func _test_inspection_panel() -> void:
 	_check(view.inspect_panel.note_card.visible and view.inspect_panel.note.text.contains("business model")
 		and not view.inspect_body.text.contains("business model"),
 		"the case note sits on its own card, under what was read")
+	var enter := InputEventAction.new()
+	enter.action = "ui_accept"
+	enter.pressed = true
+	_check(view.inspect_panel.is_typing() and view.inspect_panel.note_card.modulate.a == 0.0,
+		"the board's text types in, and the note waits for it")
+	view._unhandled_input(enter)
+	_check(view.inspection_open and not view.inspect_panel.is_typing()
+		and view.inspect_panel.body.visible_ratio == 1.0 and view.inspect_panel.note_card.modulate.a == 1.0,
+		"Enter while it types shows the rest, note included, and the box stays open")
+	view._unhandled_input(enter)
+	_check(not view.inspection_open, "Enter again steps back")
+	# A long read is a list to look things up in: shown whole.
+	SessionState.record_prologue_call("maria_santos", "Maria S.", SessionState.CALL_SUCCESS, 18500)
+	SessionState.record_prologue_call("evelyn_marsh", "Evelyn Marsh", SessionState.CALL_REFUSED, 0)
+	SessionState.record_prologue_call("lina_reyes", "Lina Reyes", SessionState.CALL_PARTIAL, 5000)
+	view._open_inspection(_station(view, "The call list"))
+	_check(view.inspect_panel.body.get_total_character_count() > view.inspect_panel.MAX_TYPED_CHARS
+		and not view.inspect_panel.is_typing() and view.inspect_panel.body.visible_ratio == 1.0
+		and view.inspect_panel.note_card.modulate.a == 1.0,
+		"the call list after a shift is shown whole, note and all")
 	view._close_inspection()
 	_check(not view.inspection_open, "panel closes")
 	_check(view.player.is_physics_processing(), "the player can move again")

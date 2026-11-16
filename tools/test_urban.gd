@@ -737,8 +737,19 @@ func _test_street_talk(district: Dictionary) -> void:
 		_check(view.inspect_panel.visible and not view.talk_box.is_open(), "a %s is read, not talked to" % str(thing.get("title", "")).to_lower())
 		_check(view.inspect_panel.note_card.visible and not view.inspect_body.text.contains(str(thing.get("note", "")).substr(0, 30)),
 			"its case note sits on its own card")
+		_check(view.inspect_panel.is_typing() and view.inspect_panel.note_card.modulate.a == 0.0,
+			"its text types in, and the note waits for it")
 		view._unhandled_input(esc)
-		_check(not view.inspection_open, "and Esc still closes it")
+		_check(view.inspection_open and not view.inspect_panel.is_typing()
+			and view.inspect_panel.body.visible_ratio == 1.0 and view.inspect_panel.note_card.modulate.a == 1.0,
+			"Esc while it types shows the rest, note and all, instead of closing")
+		view._unhandled_input(esc)
+		_check(not view.inspection_open, "and Esc again closes it")
+		view._open_stop(thing)
+		view._unhandled_input(enter)
+		_check(view.inspection_open and not view.inspect_panel.is_typing(), "Enter hurries it the same way")
+		view._unhandled_input(enter)
+		_check(not view.inspection_open, "and Enter again steps away")
 
 	await _close(view)
 

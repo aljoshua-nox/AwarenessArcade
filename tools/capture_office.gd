@@ -73,6 +73,7 @@ func _run() -> void:
 	for station in office.stations:
 		if str(station.get("title", "")) == "The call list":
 			office._open_inspection(station)
+			office.inspect_panel.finish_typing()
 			break
 	for i in range(4):
 		await get_tree().process_frame
@@ -161,6 +162,7 @@ func _run() -> void:
 	for station in shift.stations:
 		if str(station.get("title", "")) == "The shift board":
 			shift._open_inspection(station)
+			shift.inspect_panel.finish_typing()
 	for i in range(4):
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw

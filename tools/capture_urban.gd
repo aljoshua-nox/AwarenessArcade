@@ -35,6 +35,7 @@ func _run() -> void:
 	for stop in view.street_stops:
 		if bool(stop.get("is_noticeboard", false)):
 			view._open_stop(stop)
+			view.inspect_panel.finish_typing()
 			break
 	for i in range(8):
 		await get_tree().process_frame

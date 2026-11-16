@@ -111,6 +111,7 @@ func _run() -> void:
 
 	var view: Node = load(END_SCENE).instantiate()
 	add_child(view)
+	view.finish_typing()
 	await _settle()
 	_save("ending_collapsed")
 
@@ -139,6 +140,7 @@ func _run() -> void:
 	SessionState.investigation_outcome_note = "You walk out with money in your account and a case that quietly goes nowhere. Marco's statement sits in a drawer, unopened. The forty headsets are back on by Monday, calling a list that now has more names on it, with notes in the margin. Somewhere, the witnesses who trusted you are still waiting for a call that is never coming."
 	view = load(END_SCENE).instantiate()
 	add_child(view)
+	view.finish_typing()
 	await _settle()
 	_save("ending_bribed")
 	remove_child(view)

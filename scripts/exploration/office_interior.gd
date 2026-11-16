@@ -197,7 +197,12 @@ func _fence_camera() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if inspection_open:
 		if event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel"):
-			_close_inspection()
+			# A station still typing shows the rest, note and all; the next
+			# press steps back.
+			if inspect_panel.is_typing():
+				inspect_panel.finish_typing()
+			else:
+				_close_inspection()
 			get_viewport().set_input_as_handled()
 		return
 

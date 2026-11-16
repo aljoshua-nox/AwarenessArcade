@@ -3,6 +3,7 @@ extends Control
 const TextStyle := preload("res://scripts/systems/text_style.gd")
 const MenuStyle := preload("res://scripts/systems/menu_style.gd")
 const ScamCheckData := preload("res://scripts/scam_check/scam_check_data.gd")
+const TypeOn := preload("res://scripts/systems/type_on.gd")
 
 const SCAM_CHECK_SCENE := "res://scenes/scam_check/scam_check.tscn"
 
@@ -97,6 +98,7 @@ var button_row: HBoxContainer
 # picks a door to go back to.
 var reopen_box: VBoxContainer
 var reopen_list: VBoxContainer
+var type_tween: Tween
 
 
 func _ready() -> void:
@@ -109,6 +111,32 @@ func _ready() -> void:
 		ScamCheckData.new().note_ending(SessionState.investigation_outcome)
 	_build_ui()
 	_refresh_view()
+	# Only a closing screen types. A mid-case summary comes up after every
+	# interview and part of it is the line just read, so it is shown whole.
+	if SessionState.is_final_outcome(SessionState.investigation_outcome):
+		type_tween = TypeOn.start(self, [outcome_note])
+
+
+# On the five endings the verdict types in; the reference under it is there
+# from the start. Enter or a click anywhere shows the rest of it at once. The
+# click is not consumed, so a button under it still presses.
+func _input(event: InputEvent) -> void:
+	if not is_typing():
+		return
+	if event.is_action_pressed("ui_accept"):
+		finish_typing()
+		get_viewport().set_input_as_handled()
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		finish_typing()
+
+
+func is_typing() -> bool:
+	return TypeOn.is_typing(type_tween)
+
+
+func finish_typing() -> void:
+	TypeOn.finish(type_tween, [outcome_note])
+	type_tween = null
 
 
 func _build_ui() -> void:
@@ -203,6 +231,7 @@ func _build_ui() -> void:
 	outcome_note.fit_content = true
 	outcome_note.custom_minimum_size = Vector2(0, 60)
 	TextStyle.use_reading_size(outcome_note)
+	TypeOn.prepare(outcome_note)
 	body.add_child(outcome_note)
 
 	body.add_child(_rule())

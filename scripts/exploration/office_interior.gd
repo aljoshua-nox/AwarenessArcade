@@ -491,9 +491,32 @@ func _build_props() -> void:
 	_add_part("palm", Vector2(1170.0, 640.0), -8, true)
 	_add_part("sofa", Vector2(230.0, 668.0), -8, true)
 
+	_build_dressing()
 	_build_stations()
 	_add_director_door()
 	_add_stairs()
+
+
+# Furniture that is only furniture, so the floor reads as a place people work:
+# nothing here can be examined, and it all stands against a wall or in line
+# with the exhibits, clear of the corridors, the doors and the stairs. Each
+# floor answers with its own.
+func _build_dressing() -> void:
+	# Staff lockers against the back wall, by the way out and by the stairs.
+	for x in [100.0, 132.0, 814.0, 846.0]:
+		_add_part("locker", Vector2(x, WALL_BASE + 14.0), -30, true)
+	_add_part("cork_board", Vector2(525.0, WALL_BASE - 26.0), -32)
+	_add_part("cork_board", Vector2(1172.0, WALL_BASE - 26.0), -32)
+
+	# More filing down the left wall; a place to sit by the water cooler.
+	_add_part("bookcase", Vector2(128.0, 548.0), -8, true)
+	_add_part("sofa", Vector2(1150.0, 540.0), -8, true)
+
+	# Between the exhibits along the bottom.
+	_add_part("drawers", Vector2(500.0, 604.0), -10, true)
+	_add_part("plant_small", Vector2(556.0, 604.0), -10, true)
+	_add_part("plant_small", Vector2(790.0, 604.0), -10, true)
+	_add_part("drawers", Vector2(846.0, 604.0), -10, true)
 
 
 func _build_stations() -> void:

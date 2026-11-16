@@ -62,6 +62,7 @@ func _run() -> void:
 	await _test_shift_start()
 	await _test_floor_prompts()
 	await _test_camera_fenced()
+	await _test_rooms_walkable()
 	_test_ambience()
 	await _test_inspection_panel()
 	await _test_prologue_logs_calls()
@@ -706,6 +707,75 @@ func _test_camera_fenced() -> void:
 		remove_child(view)
 		view.queue_free()
 		await get_tree().process_frame
+
+
+# The rooms are furnished, and furniture is solid. Whatever is added, the
+# player still has to be able to walk from where they start to the way out
+# and to everything that can be examined - a prop in a corridor would turn
+# a station into a prompt nobody can reach. Walks the floor on a grid the
+# way the player's body moves through it: a circle, kept inside the room's
+# bounds and out of every solid rectangle.
+func _test_rooms_walkable() -> void:
+	print("\n[every room can be walked]")
+	for scene_path in [OFFICE_SCENE, FLOOR_FOUR_SCENE, DESK_SCENE, SHIFT_SCENE]:
+		SessionState.reset_session()
+		var view: Node = load(scene_path).instantiate()
+		add_child(view)
+		await get_tree().process_frame
+		var room: String = str(scene_path).get_file()
+		var reached := _walkable_points(view)
+		_check(reached.size() > 1000, "%s: the floor is open from the spawn (%d points)" % [room, reached.size()])
+		var door: Vector2 = view.portal.global_position
+		var door_reached := false
+		for point in reached:
+			if point.distance_to(door) <= 60.0:
+				door_reached = true
+				break
+		_check(door_reached, "%s: the way out can be walked up to" % room)
+		for station in view.stations:
+			var area: Area2D = station.get("area", null)
+			var zone := Rect2(area.global_position - view.STATION_SIZE * 0.5, view.STATION_SIZE)
+			var station_reached := false
+			for point in reached:
+				if zone.has_point(point):
+					station_reached = true
+					break
+			_check(station_reached, "%s: '%s' can be walked up to" % [room, str(station.get("title", ""))])
+		remove_child(view)
+		view.queue_free()
+		await get_tree().process_frame
+
+
+## Every grid point the player can stand on, flooded out from the spawn.
+func _walkable_points(view: Node) -> Array[Vector2]:
+	const STEP := 4.0
+	const BODY := 10.0
+	var solids: Array[Rect2] = []
+	for child in view.decor.get_children():
+		if child is StaticBody2D and not child.is_queued_for_deletion():
+			var shape := (child.get_child(0) as CollisionShape2D).shape as RectangleShape2D
+			solids.append(Rect2(child.global_position - shape.size * 0.5, shape.size).grow(BODY))
+	var bounds: Rect2 = view.movement_bounds
+	var start: Vector2 = view.player.global_position.snapped(Vector2(STEP, STEP))
+	var seen := {start: true}
+	var queue: Array[Vector2] = [start]
+	var reached: Array[Vector2] = []
+	while not queue.is_empty():
+		var point: Vector2 = queue.pop_back()
+		reached.append(point)
+		for step in [Vector2(STEP, 0.0), Vector2(-STEP, 0.0), Vector2(0.0, STEP), Vector2(0.0, -STEP)]:
+			var next: Vector2 = point + step
+			if seen.has(next) or not bounds.grow(0.5).has_point(next):
+				continue
+			seen[next] = true
+			var blocked := false
+			for solid in solids:
+				if solid.has_point(next):
+					blocked = true
+					break
+			if not blocked:
+				queue.append(next)
+	return reached
 
 
 func _test_floor_prompts() -> void:

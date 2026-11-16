@@ -83,6 +83,22 @@ func _tech_floor_short() -> String:
 	return SessionState.TECH_FLOOR_NAME.split(" ")[0]
 
 
+# This floor's furniture: a longer run of lockers than downstairs (it hires by
+# the batch), filing where the floor below has somewhere to sit.
+func _build_dressing() -> void:
+	for x in [836.0, 868.0, 900.0, 932.0, 964.0]:
+		_add_part("locker", Vector2(x, WALL_BASE + 14.0), -30, true)
+	_add_part("cork_board", Vector2(525.0, WALL_BASE - 26.0), -32)
+
+	_add_part("drawers", Vector2(128.0, 540.0), -8, true)
+	_add_part("bookcase", Vector2(1164.0, 548.0), -8, true)
+
+	_add_part("drawers", Vector2(480.0, 604.0), -10, true)
+	_add_part("drawers", Vector2(538.0, 604.0), -10, true)
+	_add_part("plant_small", Vector2(800.0, 604.0), -10, true)
+	_add_part("drawers", Vector2(856.0, 604.0), -10, true)
+
+
 func _build_stations() -> void:
 	_add_station({
 		"title": "The remote-access script",

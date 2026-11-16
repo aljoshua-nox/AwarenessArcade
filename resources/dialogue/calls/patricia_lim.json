@@ -152,7 +152,7 @@
 					"tactic_id": "manufactured_urgency"
 				},
 				{
-					"text": "The training and uniform fee is two thousand five hundred. It's refunded in full on your first payday, so think of it as a deposit. Cash it in to the account I'll give you now, and I'll confirm your slot while you're still on the line.",
+					"text": "The training and uniform fee is two thousand five hundred, refunded in full on your first payday. Cash it in to the account I'll give you now, and I'll confirm your slot while you're on the line.",
 					"next": "pay_check",
 					"doubt": 0,
 					"tactic_id": "advance_fee"

@@ -105,7 +105,7 @@
       ]
     },
     "ask_call": {
-      "prompt": "\"A text first. FINAL NOTICE, all capital letters: disconnection in thirty minutes for non-payment, settle the reconnection fee now. Then the call, a minute after - a man, very polite, very sorry, the system was automatic daw, and he couldn't stop it himself unless the reconnection fee was settled while he was on the line.\" She sets a glass down harder than she means to. \"Reconnection. It wasn't even disconnected. My bill was paid. He said the fee is what stops the disconnection, and at six o'clock, with the rice on, that made sense. It made complete sense.\"",
+      "prompt": "\"A text first. FINAL NOTICE, all capital letters: disconnection in thirty minutes, settle the reconnection fee now. Then the call, a minute after - a man, very polite, very sorry. The system was automatic daw, and he couldn't stop it unless the fee was settled while he was on the line.\" She sets a glass down harder than she means to. \"Reconnection. It wasn't even disconnected. My bill was paid. But at six o'clock, with the rice on, it made complete sense.\"",
       "choices": [
         {
           "text": "Stay on six o'clock for a moment.",

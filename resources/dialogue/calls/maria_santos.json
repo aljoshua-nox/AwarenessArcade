@@ -51,7 +51,7 @@
 			]
 		},
 		"text_landed": {
-			"prompt": "A pause, and the small sound of a phone being moved away from an ear and back. \"Yes, I got it. I didn't press anything on it. I never do.\" Her voice steadies a little. The text and the call agree with each other, and that is what a bank would do. \"What happened?\"",
+			"prompt": "A pause. \"Yes, I got it. I didn't press anything on it. I never do.\" Her voice steadies. The text and the call agree with each other, and that is what a bank would do. \"What happened?\"",
 			"choices": [
 				{
 					"text": "I understand this is worrying. My colleague spoke to your son earlier - he asked us to call you directly.",

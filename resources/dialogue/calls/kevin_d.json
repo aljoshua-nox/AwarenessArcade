@@ -29,16 +29,16 @@
 	},
 	"nodes": {
 		"open": {
-			"prompt": "He picks up on the first ring, because he's the one who called. Forty minutes ago a page took over his laptop - INFECTED, FILES AT RISK, a number to call immediately, and a countdown - and the number put him on hold and promised a technician would call back. \"Hi - yeah - is this the support line? The thing is still on my screen, I haven't touched it.\" He's typing while he talks. Something else, on another machine.",
+			"prompt": "He picks up on the first ring, because he's the one who called. Forty minutes ago a page took over his laptop - INFECTED, FILES AT RISK, a countdown, a number to call - and that number promised a technician would call back. \"Hi - yeah - is this the support line? The thing is still on my screen, I haven't touched it.\" He's typing while he talks, on another machine.",
 			"choices": [
 				{
-					"text": "This is Kevin? Hi, Kevin, I'm the technician on your ticket. Thanks for waiting. Let's take a look at what's on the screen.",
+					"text": "Hi, Kevin, I'm the technician on your ticket. Thanks for waiting. Let's look at what's on the screen.",
 					"next": "ticket",
 					"doubt": -5,
 					"tactic_id": "authority_impersonation"
 				},
 				{
-					"text": "Okay, so what we're seeing on our end is a trojan that got into the system files. Are you the administrator of the device?",
+					"text": "What we're seeing on our end is a trojan in the system files. Are you the administrator of the device?",
 					"next": "ticket",
 					"doubt": 5,
 					"tactic_id": "impossible_scan"
@@ -185,7 +185,7 @@
 			}
 		},
 		"paid": {
-			"prompt": "\"Twelve thousand five hundred.\" He does the math on what that is against the rest of the month, and against the rent. \"Fine. Fine, just - do it, I need this thing back.\" He reads the card out with his eyes on the other screen. You leave the black window scrolling for a few minutes more, because that is the part that makes it feel like a repair. Six minutes in, a folder opens that has nothing to do with viruses, and he pulls the cable out of the wall. Too late for the twelve thousand five hundred.",
+			"prompt": "\"Twelve thousand five hundred.\" He does the math against the rest of the month, and the rent. \"Fine. Fine, just - do it, I need this thing back.\" He reads the card out with his eyes on the other screen. You leave the black window scrolling, because that is the part that feels like a repair. Six minutes in, a folder opens that has nothing to do with viruses, and he pulls the cable out of the wall. Too late for the twelve thousand five hundred.",
 			"outcome": "success",
 			"consequence": "The guy sounded exactly like real support. I let him in, watched him type for six minutes and paid him to stop. I have no idea what he took while I was looking at my other screen.",
 			"payout": 12500

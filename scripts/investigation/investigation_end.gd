@@ -122,7 +122,7 @@ func _build_ui() -> void:
 	add_child(background)
 
 	var overlay := ColorRect.new()
-	overlay.color = Color(0, 0, 0, 0.65)
+	overlay.color = Color(0, 0, 0, TextStyle.BACKDROP_DIM)
 	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(overlay)
 

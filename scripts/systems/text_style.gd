@@ -26,6 +26,10 @@ const COLOR_AFTERMATH := "e8a894"
 
 const FONT_SPEECH_ITALIC := "res://assets/fonts/IBM_Plex_Sans/IBMPlexSans-Italic-VariableFont_wdth,wght.ttf"
 
+## How dark the black layer over a photo backdrop is (the call screen, the
+## interview, the ending). One value, so the three screens stay alike.
+const BACKDROP_DIM := 0.75
+
 const MARK_TACTIC := "TACTIC IDENTIFIED"
 const MARK_CORRECT := "TACTIC READ"
 const MARK_WRONG := "MISREAD"

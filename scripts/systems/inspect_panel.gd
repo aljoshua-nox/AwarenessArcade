@@ -96,7 +96,7 @@ func _init(footer_text: String = "Enter or Esc to step away") -> void:
 	footer.text = footer_text
 	footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	footer.add_theme_color_override("font_color", Color.html(TextStyle.COLOR_NARRATION))
-	footer.add_theme_font_size_override("font_size", 13)
+	footer.add_theme_font_size_override("font_size", TextStyle.SIZE_SMALL)
 	column.add_child(footer)
 
 

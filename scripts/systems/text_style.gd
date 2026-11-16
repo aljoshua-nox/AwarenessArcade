@@ -30,6 +30,13 @@ const FONT_SPEECH_ITALIC := "res://assets/fonts/IBM_Plex_Sans/IBMPlexSans-Italic
 ## interview, the ending). One value, so the three screens stay alike.
 const BACKDROP_DIM := 0.75
 
+## Text sizes. Reading text is what a player reads line by line - a transcript,
+## a prompt, a verdict. Small text is a warning, a footer or the note on a card.
+## The theme's own size (16) is everything else.
+const SIZE_READING := 18
+const SIZE_CHOICE := 17
+const SIZE_SMALL := 15
+
 const MARK_TACTIC := "TACTIC IDENTIFIED"
 const MARK_CORRECT := "TACTIC READ"
 const MARK_WRONG := "MISREAD"
@@ -68,6 +75,13 @@ static func currency(amount: int) -> String:
 		if count % 3 == 0 and i > 0:
 			out = "," + out
 	return "%sP%s" % ["-" if amount < 0 else "", out]
+
+
+## Set a RichTextLabel to the reading size. Every face needs its own override,
+## or bold, italic and the case file's monospace stay at the theme's size.
+static func use_reading_size(label: RichTextLabel) -> void:
+	for key in ["normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size", "mono_font_size"]:
+		label.add_theme_font_size_override(key, SIZE_READING)
 
 
 static func _regex() -> RegEx:

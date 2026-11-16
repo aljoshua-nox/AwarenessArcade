@@ -202,6 +202,7 @@ func _build_ui() -> void:
 	outcome_note.bbcode_enabled = true
 	outcome_note.fit_content = true
 	outcome_note.custom_minimum_size = Vector2(0, 60)
+	TextStyle.use_reading_size(outcome_note)
 	body.add_child(outcome_note)
 
 	body.add_child(_rule())

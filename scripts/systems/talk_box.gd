@@ -113,7 +113,7 @@ func _init() -> void:
 
 	footer = Label.new()
 	footer.text = "Enter or Esc to step away"
-	footer.add_theme_font_size_override("font_size", 13)
+	footer.add_theme_font_size_override("font_size", TextStyle.SIZE_SMALL)
 	footer.add_theme_color_override("font_color", Color.html(TextStyle.COLOR_NARRATION))
 	add_child(footer)
 

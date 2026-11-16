@@ -27,6 +27,10 @@ const DOUBT_CEILING := 100
 # the same speed. BEAT_PAUSE is the beat between one revealed line and the next.
 const TYPE_CHARS_PER_SECOND := 55.0
 const BEAT_PAUSE := 0.35
+# The portrait sits inside the card beside the name. The stamp that lands on it
+# is sized to stay on the face rather than run over the name next to it.
+const PORTRAIT_SIDE := 96.0
+const CARD_STAMP_SIZE := 16
 
 var calls_value: Label
 var reports_value: Label
@@ -39,6 +43,7 @@ var timer_bar: ProgressBar
 var victim_list: ItemList
 var victim_portrait: TextureRect
 var profile_value: RichTextLabel
+var profile_note: RichTextLabel
 var dialogue_value: RichTextLabel
 var back_to_menu_button: Button
 var end_prologue_button: Button
@@ -177,6 +182,9 @@ func _build_ui() -> void:
 
 	var root := VBoxContainer.new()
 	root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# Fill the page, so the transcript takes whatever the buttons leave and the
+	# bottom row sits at the bottom; the scroll is only for a page that cannot fit.
+	root.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root.add_theme_constant_override("separation", 10)
 	root_scroll.add_child(root)
 
@@ -203,7 +211,7 @@ func _build_ui() -> void:
 	doubt_warning = Label.new()
 	doubt_warning.add_theme_color_override("font_color", Color.html(TextStyle.COLOR_WRONG))
 	doubt_warning.add_theme_font_override("font", load(TextStyle.FONT_SYSTEM))
-	doubt_warning.add_theme_font_size_override("font_size", 13)
+	doubt_warning.add_theme_font_size_override("font_size", TextStyle.SIZE_SMALL)
 	doubt_warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	doubt_warning.visible = false
 	doubt_column.add_child(doubt_warning)
@@ -218,7 +226,7 @@ func _build_ui() -> void:
 	root.add_child(main_row)
 
 	var left_column := VBoxContainer.new()
-	left_column.custom_minimum_size = Vector2(280, 0)
+	left_column.custom_minimum_size = Vector2(320, 0)
 	left_column.add_theme_constant_override("separation", 8)
 	main_row.add_child(left_column)
 
@@ -232,22 +240,39 @@ func _build_ui() -> void:
 	victim_list.custom_minimum_size = Vector2(0, 176)
 	left_column.add_child(victim_list)
 
-	victim_portrait = TextureRect.new()
-	victim_portrait.custom_minimum_size = Vector2(0, 110)
-	victim_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	victim_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	left_column.add_child(victim_portrait)
-
+	# The card: the portrait beside the name, the floor's note under both. The
+	# portrait used to stand above the card on its own, and with a long note
+	# that column ran past the bottom of the screen.
 	var profile_panel := PanelContainer.new()
 	profile_panel.custom_minimum_size = Vector2(0, 130)
 	left_column.add_child(profile_panel)
+	var card := VBoxContainer.new()
+	card.add_theme_constant_override("separation", 6)
+	profile_panel.add_child(card)
+	var card_head := HBoxContainer.new()
+	card_head.add_theme_constant_override("separation", 10)
+	card.add_child(card_head)
+
+	victim_portrait = TextureRect.new()
+	victim_portrait.custom_minimum_size = Vector2(PORTRAIT_SIDE, PORTRAIT_SIDE)
+	victim_portrait.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	victim_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	victim_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	card_head.add_child(victim_portrait)
+
+	# Text with no box of its own - the card around it is the box. Both grow
+	# to fit instead of clipping mid-word.
 	profile_value = RichTextLabel.new()
 	profile_value.bbcode_enabled = true
-	# Grow to fit the card's note instead of clipping it mid-word. Safe because
-	# the whole column sits inside root_scroll.
 	profile_value.fit_content = true
 	profile_value.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	profile_panel.add_child(profile_value)
+	profile_value.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+	card_head.add_child(profile_value)
+	profile_note = RichTextLabel.new()
+	profile_note.bbcode_enabled = true
+	profile_note.fit_content = true
+	profile_note.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+	card.add_child(profile_note)
 
 	var right_column := VBoxContainer.new()
 	right_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -265,6 +290,7 @@ func _build_ui() -> void:
 	# _unhandled_input never sees a click the transcript panel consumed itself,
 	# and the box is the natural place to click to hurry a line along.
 	dialogue_value.gui_input.connect(_on_dialogue_gui_input)
+	TextStyle.use_reading_size(dialogue_value)
 	dialogue_panel.add_child(dialogue_value)
 
 	for index in range(CHOICE_BUTTON_COUNT):
@@ -274,6 +300,7 @@ func _build_ui() -> void:
 		# No keyboard focus: a clicked slot would otherwise stay lit on the
 		# next beat's line, which reads as a hint. Same as the interview.
 		button.focus_mode = Control.FOCUS_NONE
+		button.add_theme_font_size_override("font_size", TextStyle.SIZE_CHOICE)
 		button.pressed.connect(_on_choice_pressed.bind(index))
 		right_column.add_child(button)
 		choice_buttons.append(button)
@@ -476,20 +503,27 @@ func _show_card(victim: Dictionary) -> void:
 	if not portrait_path.is_empty():
 		victim_portrait.texture = load(portrait_path)
 	profile_value.text = _build_profile_text(victim)
+	profile_note.text = _build_profile_note(victim)
 
 
 func _build_profile_text(victim: Dictionary) -> String:
 	var muted: String = TextStyle.COLOR_NARRATION
 	var text_lines: Array[String] = []
 	text_lines.append("[b]%s[/b]" % str(victim.get("name", "Unknown")))
-	text_lines.append("[color=#%s]Age %d - %s[/color]" % [muted, int(victim.get("age", 0)), str(victim.get("occupation", "Unknown"))])
-	var traits := str(victim.get("traits", ""))
-	if not traits.is_empty():
-		text_lines.append("[font_size=12][color=#%s]%s[/color][/font_size]" % [muted, traits])
+	text_lines.append("[color=#%s]Age %d[/color]" % [muted, int(victim.get("age", 0))])
+	text_lines.append("[color=#%s]%s[/color]" % [muted, str(victim.get("occupation", "Unknown"))])
 	var script_name := str(victim.get("script", ""))
 	if not script_name.is_empty():
-		text_lines.append("[font_size=12][color=#%s]Script: %s[/color][/font_size]" % [TextStyle.COLOR_TACTIC, script_name])
+		text_lines.append("[font_size=%d][color=#%s]Script: %s[/color][/font_size]" % [TextStyle.SIZE_SMALL, TextStyle.COLOR_TACTIC, script_name])
 	return "\n".join(text_lines)
+
+
+# The floor's note on this number, under the portrait and the name.
+func _build_profile_note(victim: Dictionary) -> String:
+	var traits := str(victim.get("traits", ""))
+	if traits.is_empty():
+		return ""
+	return "[font_size=%d][color=#%s]%s[/color][/font_size]" % [TextStyle.SIZE_SMALL, TextStyle.COLOR_NARRATION, traits]
 
 
 # --- The call ----------------------------------------------------------------
@@ -722,7 +756,7 @@ func _stamp_for(outcome: String, payout: int, reported: bool) -> Dictionary:
 func _land_stamp(stamp: Dictionary) -> void:
 	ScreenFx.clear_stamps(victim_portrait)
 	call_stamp = ScreenFx.stamp(victim_portrait, str(stamp.get("text", "")),
-		Color.html(str(stamp.get("tone", TextStyle.COLOR_HINT))))
+		Color.html(str(stamp.get("tone", TextStyle.COLOR_HINT))), CARD_STAMP_SIZE)
 	ScreenFx.shake(self, 5.0, 0.22)
 
 

@@ -389,7 +389,7 @@ func _build_ui() -> void:
 	cooperation_warning = Label.new()
 	cooperation_warning.add_theme_color_override("font_color", Color.html(TextStyle.COLOR_WRONG))
 	cooperation_warning.add_theme_font_override("font", load(TextStyle.FONT_SYSTEM))
-	cooperation_warning.add_theme_font_size_override("font_size", 13)
+	cooperation_warning.add_theme_font_size_override("font_size", TextStyle.SIZE_SMALL)
 	cooperation_warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	cooperation_warning.visible = false
 	cooperation_column.add_child(cooperation_warning)
@@ -410,6 +410,13 @@ func _build_ui() -> void:
 	right_column.add_child(prompt_panel)
 	prompt_value = RichTextLabel.new()
 	prompt_value.bbcode_enabled = true
+	TextStyle.use_reading_size(prompt_value)
+	# The box grows with its text. At a fixed height a long reply (a denial
+	# after a wrong presentation) ran past the bottom and had to be scrolled
+	# inside the box. Shaping the whole text first keeps the box from growing
+	# line by line while it types, and words from jumping lines.
+	prompt_value.fit_content = true
+	prompt_value.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
 	prompt_value.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	prompt_value.gui_input.connect(_on_prompt_gui_input)
 	prompt_panel.add_child(prompt_value)
@@ -433,7 +440,7 @@ func _build_ui() -> void:
 	evidence_caution.text = "A wrong presentation costs cooperation."
 	evidence_caution.add_theme_color_override("font_color", Color.html(TextStyle.COLOR_TACTIC))
 	evidence_caution.add_theme_font_override("font", load(TextStyle.FONT_SYSTEM))
-	evidence_caution.add_theme_font_size_override("font_size", 13)
+	evidence_caution.add_theme_font_size_override("font_size", TextStyle.SIZE_SMALL)
 	evidence_column.add_child(evidence_caution)
 	evidence_list = ItemList.new()
 	# Tall enough for the whole scoped list without scrolling. The widest case is
@@ -469,6 +476,7 @@ func _build_ui() -> void:
 		# hover - so after a choice, the next node's button in the same slot lit
 		# up, and on a quiz that read as the answer being pointed at.
 		button.focus_mode = Control.FOCUS_NONE
+		button.add_theme_font_size_override("font_size", TextStyle.SIZE_CHOICE)
 		button.pressed.connect(_on_choice_pressed.bind(index))
 		right_column.add_child(button)
 		choice_buttons.append(button)
@@ -530,7 +538,7 @@ func _refresh_person_panel() -> void:
 		lines.append("[color=#%s]%s[/color]" % [muted, occupation])
 	var traits := str(person.get("traits", ""))
 	if not traits.is_empty():
-		lines.append("[font_size=12][color=#%s]%s[/color][/font_size]" % [muted, traits])
+		lines.append("[font_size=%d][color=#%s]%s[/color][/font_size]" % [TextStyle.SIZE_SMALL, muted, traits])
 	person_value.text = "\n".join(lines)
 
 

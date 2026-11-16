@@ -452,6 +452,25 @@ func _test_evidence() -> void:
 	view._on_choice_pressed(0)
 	view._on_choice_pressed(_quiz_answer(view, true))  # through the quiz to ask_evidence
 	_check(view.present_evidence_button.visible, "Present Evidence is offered")
+	var answers_shown := 0
+	for button in view.choice_buttons:
+		if button.visible:
+			answers_shown += 1
+	view._on_present_evidence_pressed()
+	var answers_left := 0
+	for button in view.choice_buttons:
+		if button.visible:
+			answers_left += 1
+	_check(view.evidence_panel.visible and answers_left == 0 and not view.present_evidence_button.visible,
+		"with the evidence list open, the answers step out of the way")
+	view._close_evidence_panel()
+	answers_left = 0
+	for button in view.choice_buttons:
+		if button.visible and not button.disabled:
+			answers_left += 1
+	_check(not view.evidence_panel.visible and answers_left == answers_shown and answers_shown > 0
+		and view.present_evidence_button.visible,
+		"and Cancel brings them back")
 
 	var decoy := _index_of(view, "ev_internet_note")
 	var before: int = view.cooperation

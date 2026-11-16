@@ -37,6 +37,10 @@ const SIZE_READING := 18
 const SIZE_CHOICE := 17
 const SIZE_SMALL := 15
 
+## How far a panel fades while it is not the one in use (the caller list during
+## a call, the Doubt meter between calls), so the eye goes to the one that is.
+const STEP_BACK := 0.4
+
 const MARK_TACTIC := "TACTIC IDENTIFIED"
 const MARK_CORRECT := "TACTIC READ"
 const MARK_WRONG := "MISREAD"

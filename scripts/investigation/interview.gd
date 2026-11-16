@@ -344,6 +344,9 @@ func _build_ui() -> void:
 	var title_label := Label.new()
 	title_label.text = "Interview"
 	title_label.add_theme_font_size_override("font_size", 24)
+	# The screen's label, not something to read: it steps back so the eye
+	# starts on the line being said.
+	title_label.add_theme_color_override("font_color", Color.html(TextStyle.COLOR_NARRATION))
 	root.add_child(title_label)
 
 	var main_row := HBoxContainer.new()
@@ -394,7 +397,11 @@ func _build_ui() -> void:
 	cooperation_warning.visible = false
 	cooperation_column.add_child(cooperation_warning)
 
+	# Credibility does not move inside an interview, so it is a footnote here;
+	# Cooperation above it is the meter in play.
 	credibility_value = Label.new()
+	credibility_value.add_theme_font_size_override("font_size", TextStyle.SIZE_SMALL)
+	credibility_value.add_theme_color_override("font_color", Color.html(TextStyle.COLOR_NARRATION))
 	left_column.add_child(credibility_value)
 
 	var right_column := VBoxContainer.new()
@@ -424,6 +431,10 @@ func _build_ui() -> void:
 	present_evidence_button = Button.new()
 	present_evidence_button.text = "Present Evidence"
 	present_evidence_button.custom_minimum_size = Vector2(0, 40)
+	# Not one of the answers under it: it is what the case note above it is
+	# pointing at, so it wears the note's color.
+	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		present_evidence_button.add_theme_color_override(state, Color.html(TextStyle.COLOR_HINT))
 	present_evidence_button.visible = false
 	present_evidence_button.pressed.connect(_on_present_evidence_pressed)
 	right_column.add_child(present_evidence_button)
@@ -465,7 +476,7 @@ func _build_ui() -> void:
 
 	var evidence_cancel := Button.new()
 	evidence_cancel.text = "Cancel"
-	evidence_cancel.pressed.connect(func () -> void: evidence_panel.visible = false)
+	evidence_cancel.pressed.connect(_close_evidence_panel)
 	evidence_buttons_row.add_child(evidence_cancel)
 
 	for index in range(CHOICE_BUTTON_COUNT):
@@ -924,7 +935,18 @@ func _on_present_evidence_pressed() -> void:
 		var index := evidence_list.add_item("Nothing you are carrying speaks to this")
 		evidence_list.set_item_metadata(index, -1)
 		evidence_list.set_item_disabled(index, true)
+	# One thing at a time: while the list is open, the answers step out of the
+	# way (Cancel brings them back), and the page stays on one screen.
 	evidence_panel.visible = true
+	present_evidence_button.visible = false
+	_hide_choices()
+
+
+func _close_evidence_panel() -> void:
+	evidence_panel.visible = false
+	present_evidence_button.visible = bool(current_node.get("evidence_prompt", false)) and not interview_over
+	if not interview_over:
+		_show_choices(current_node.get("choices", []))
 
 
 func _on_present_selected_evidence_pressed() -> void:

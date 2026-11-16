@@ -178,6 +178,10 @@ func _test_choice_queues_one_beat_per_line() -> void:
 	view._start_call(0)
 	await _drain(view, "opening")
 
+	_check(view.victim_list.modulate.a < 1.0 and view.victim_list.mouse_filter == Control.MOUSE_FILTER_IGNORE,
+		"on a call the list steps back and lets a click through")
+	_check(view.doubt_column.modulate.a == 1.0, "and the Doubt meter is lit")
+
 	var settled_lines: int = view.transcript_lines.size()
 	var chosen_text := str(view.current_node["choices"][0]["text"])
 	view._on_choice_pressed(0)
@@ -583,10 +587,16 @@ func _test_patience_running_out_hangs_up() -> void:
 func _test_a_number_is_worked_once() -> void:
 	print("\n[a number is worked once]")
 	var view := await _open()
+	_check(view.victim_list.modulate.a == 1.0 and view.doubt_column.modulate.a < 1.0,
+		"between calls the list is lit and the idle Doubt meter steps back")
 	view._start_call(0)
 	view._finish_reveal()
 	view._end_current_call(SessionState.CALL_REFUSED)
+	_check(view.victim_list.modulate.a < 1.0 and view.victim_list.mouse_filter == Control.MOUSE_FILTER_IGNORE,
+		"the list stays back while the call's last lines are still arriving")
 	view._finish_reveal()
+	_check(view.victim_list.modulate.a == 1.0 and view.victim_list.mouse_filter == Control.MOUSE_FILTER_STOP,
+		"and comes back once they have been read")
 	var calls_before: int = SessionState.calls_made
 	view._start_call(0)
 	_check(not view.call_active, "a victim already called this shift cannot be dialed again")

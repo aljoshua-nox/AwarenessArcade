@@ -40,6 +40,8 @@ var doubt_bar: ProgressBar
 var doubt_warning: Label
 var timer_value: Label
 var timer_bar: ProgressBar
+var doubt_column: VBoxContainer
+var list_label: Label
 var victim_list: ItemList
 var victim_portrait: TextureRect
 var profile_value: RichTextLabel
@@ -65,6 +67,9 @@ var current_call_time_limit: float = 0.0
 # and would not read twice, and a person who hung up on you does not pick up
 # again ten minutes later - so a number is worked once.
 var called_indices: Dictionary = {}
+# True from a call ending until its closing lines have been read. The list
+# stays stepped back until then, so the aftermath is read before the next name.
+var call_closing: bool = false
 # The transcript is revealed one line at a time rather than dumped as a block.
 # `transcript_lines` is what has already been typed into the box; anything still
 # waiting sits in `pending_beats` and is drained by _advance_beats(). The box
@@ -206,7 +211,7 @@ func _build_ui() -> void:
 	root.add_child(meters_row)
 	doubt_value = Label.new()
 	doubt_bar = ProgressBar.new()
-	var doubt_column := _build_meter("Doubt", doubt_value, doubt_bar)
+	doubt_column = _build_meter("Doubt", doubt_value, doubt_bar)
 	doubt_column.custom_minimum_size = Vector2(320, 0)
 	doubt_warning = Label.new()
 	doubt_warning.add_theme_color_override("font_color", Color.html(TextStyle.COLOR_WRONG))
@@ -230,7 +235,7 @@ func _build_ui() -> void:
 	left_column.add_theme_constant_override("separation", 8)
 	main_row.add_child(left_column)
 
-	var list_label := Label.new()
+	list_label = Label.new()
 	list_label.text = "The List"
 	left_column.add_child(list_label)
 
@@ -351,6 +356,20 @@ func _refresh_ui() -> void:
 	else:
 		session_value.text = "Line open"
 	_update_dialogue_display()
+	_refresh_emphasis()
+
+
+# One thing is in use at a time: the list while picking a number, the transcript
+# and the Doubt meter while someone is on the line. Whatever is idle steps back,
+# and a list that has stepped back lets a click through - it hurries the line
+# along, like a click anywhere else, instead of moving the highlight.
+func _refresh_emphasis() -> void:
+	var list_in_use := not call_active and not call_closing
+	var idle := Color(1, 1, 1, TextStyle.STEP_BACK)
+	list_label.modulate = Color.WHITE if list_in_use else idle
+	victim_list.modulate = Color.WHITE if list_in_use else idle
+	victim_list.mouse_filter = Control.MOUSE_FILTER_STOP if list_in_use else Control.MOUSE_FILTER_IGNORE
+	doubt_column.modulate = Color.WHITE if call_active else idle
 
 
 # The meter's own title already names the stat, so the value is just the number.
@@ -696,6 +715,7 @@ func _end_current_call(outcome: String, ending: Dictionary = {}, closing_line: S
 	current_node = {}
 	current_prompt_text = ""
 	call_active = false
+	call_closing = _is_revealing()
 	current_victim_index = -1
 	current_call_time_left = 0.0
 	current_call_time_limit = 0.0
@@ -947,6 +967,9 @@ func _finish_reveal() -> void:
 # waiting on the closing beats of the last call goes through.
 func _on_queue_drained() -> void:
 	_sync_choice_buttons()
+	if call_closing:
+		call_closing = false
+		_refresh_emphasis()
 	if not pending_shift_end.is_empty():
 		var reason := str(pending_shift_end.get("reason", ""))
 		var note := str(pending_shift_end.get("note", ""))
@@ -963,6 +986,7 @@ func _reset_transcript() -> void:
 	pending_beats.clear()
 	beat_cues.clear()
 	transcript_lines.clear()
+	call_closing = false
 	dialogue_value.text = _build_dialogue_text()
 	revealed_chars = dialogue_value.get_total_character_count()
 	dialogue_value.visible_characters = revealed_chars

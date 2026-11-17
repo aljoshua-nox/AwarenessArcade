@@ -73,7 +73,7 @@
 			]
 		},
 		"alarmed": {
-			"prompt": "\"Another device? What device? I only have the one phone -\" The words come fast and thin. Behind them, a chair scraping. \"Is it the money? Is it gone?\"",
+			"prompt": "\"Another device? What device? I only have the one phone -\" The words come fast and thin. \"Is it the money? Is it gone?\"",
 			"choices": [
 				{
 					"text": "It will be if you don't do exactly as I say. We have about ten minutes before the transfer clears.",
@@ -196,7 +196,7 @@
 			}
 		},
 		"balks": {
-			"prompt": "The text arrives. She reads it to herself first, and then reads the line underneath it, and you can hear her deciding. \"It says here - in capital letters - do not give this to anyone. Not even the bank.\" A pause with a lot of arithmetic in it. \"Why would the bank want it, then?\"",
+			"prompt": "The text arrives. She reads it to herself, then the line underneath it. \"It says here - in capital letters - do not give this to anyone. Not even the bank.\" A pause. \"Why would the bank want it, then?\"",
 			"choices": [
 				{
 					"text": "That's exactly right, and I'm glad you read it. That warning is for other callers. It doesn't apply to the fraud team - we're the ones who sent it.",
@@ -225,7 +225,7 @@
 			}
 		},
 		"paid": {
-			"prompt": "You can hear her holding the phone away to read it. \"Four, seven, one -\" She reads all six, carefully, the way she would have read a check number across a counter. \"Is that it? Is it safe now?\" You tell her it is. Somewhere on the floor, eighteen thousand five hundred goes out against that code - the savings account, almost all of it: the medicine money, the month's food, and the little cushion she kept under both.",
+			"prompt": "She holds the phone away to read it. \"Four, seven, one -\" She reads all six, carefully, the way she would have read a check number across a counter. \"Is that it? Is it safe now?\" You tell her it is. Somewhere on the floor, eighteen thousand five hundred goes out against that code - the savings account, almost all of it: the medicine money, the month's food, and the little cushion she kept under both.",
 			"outcome": "success",
 			"consequence": "He sounded like the bank. He even knew about the text. I read the code out like I was helping, and it was my medicine money going out the door while I was saying thank you po.",
 			"payout": 18500

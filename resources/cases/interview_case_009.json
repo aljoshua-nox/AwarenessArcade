@@ -90,7 +90,7 @@
       ]
     },
     "ask_job": {
-      "prompt": "\"An ad. Customer service, no experience, training provided.\" She says it like a line she has heard herself say before. \"I messaged, they replied in like five minutes, I did a chat interview and a typing test. Then two days of training with the cards.\" She nods at the windowsill. \"They said it was tech support. It [i]is[/i] tech support, sort of. People call in with a virus warning and we walk them through the fix.\"",
+      "prompt": "\"An ad. Customer service, no experience, training provided. I messaged, they replied in like five minutes, I did a chat interview and a typing test. Then two days of training with the cards.\" She nods at the windowsill. \"They said it was tech support. It [i]is[/i] tech support, sort of. People call in with a virus warning and we walk them through the fix.\"",
       "choices": [
         {
           "text": "Show me one of the cards.",

@@ -73,7 +73,7 @@
 			]
 		},
 		"alarmed": {
-			"prompt": "\"Arrested -\" A hand finds the hall table; you hear it. \"Which grandson? I have three.\" The fear is there, but so is the question, and the question is the part you have to answer.",
+			"prompt": "\"Arrested -\" A hand finds the hall table. \"Which grandson? I have three.\" The fear is there, but so is the question, and the question is the part you have to answer.",
 			"choices": [
 				{
 					"text": "I'm not allowed to say more until the bail is arranged, sir. There are about two hours.",
@@ -159,7 +159,7 @@
 			]
 		},
 		"verify": {
-			"prompt": "\"Okay.\" A long breath, and the sound of a man lowering himself onto a hall chair. \"Tell me what I have to do.\" He has a pencil; you hear him find it. He is going to write down whatever you say next.",
+			"prompt": "\"Okay.\" A long breath, and he lowers himself onto a hall chair. \"Tell me what I have to do.\" He finds a pencil. He is going to write down whatever you say next.",
 			"choices": [
 				{
 					"text": "Twenty-two thousand, sir, and the desk closes at five. Is there a remittance counter near you? I'll stay on while you walk there.",
@@ -173,7 +173,7 @@
 					"doubt": 15
 				},
 				{
-					"text": "The bail is set at twenty-two thousand, sir. It can be paid by bank transfer, or as a cash-in at any remittance counter, and I'll stay on the line with you the whole way so you're not doing it alone.",
+					"text": "The bail is twenty-two thousand, sir. You can pay by bank transfer or cash-in at any remittance counter, and I'll stay on the line with you the whole way so you're not doing it alone.",
 					"next": "pay_check",
 					"doubt": 0,
 					"tactic_id": "verification_denial"
@@ -230,7 +230,7 @@
 			"payout": 22000
 		},
 		"paid_part": {
-			"prompt": "\"There is four thousand in the house. The rest is in the bank, and the bank is closed.\" He walks to the counter on the corner with the phone in his hand and you in his ear, and cashes in four thousand to a name he has never heard, and thanks the clerk, and thanks you.",
+			"prompt": "\"There is four thousand in the house. The rest is in the bank, and the bank is closed.\" He walks to the counter on the corner with you in his ear, and cashes in four thousand to a name he has never heard, and thanks the clerk, and thanks you.",
 			"outcome": "partial",
 			"consequence": "I sent what was in the house. Four thousand. I told the clerk it was for my grandson and she smiled at me. I think about her smiling at me.",
 			"payout": 4000
@@ -242,7 +242,7 @@
 			"reports": true
 		},
 		"hangs_up": {
-			"prompt": "\"I don't believe you.\" It is not anger. It is worse than anger; it is disappointment, the particular kind a teacher keeps for a boy who could have done better. The line goes dead. He sits in the hall with the pencil for a while, and then he writes the number down, and then he calls his daughter to hear Paolo's voice.",
+			"prompt": "\"I don't believe you.\" It is not anger. It is disappointment, the kind a teacher keeps for a boy who could have done better. The line goes dead. He sits in the hall with the pencil for a while, and then he writes the number down, and then he calls his daughter to hear Paolo's voice.",
 			"outcome": "hung_up",
 			"consequence": "I did not believe him, in the end. But I let him say my grandson's name three times before I stopped him, and I called my daughter afterward just to hear the boy breathing.",
 			"reports": true

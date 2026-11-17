@@ -52,10 +52,10 @@
 			]
 		},
 		"ticket": {
-			"prompt": "\"Yeah, it says - wait -\" He reads it out, badly, half his attention somewhere else. \"Threat detected, thirty-one infections, do not restart. There's a timer. It's at eleven minutes.\" A keyboard clatters on the other machine. \"Look, I'm swamped. I just need it gone. What do I do?\"",
+			"prompt": "\"Yeah, it says - wait -\" He reads it out, half his attention somewhere else. \"Threat detected, thirty-one infections, do not restart. There's a timer. It's at eleven minutes. Look, I'm swamped. I just need it gone. What do I do?\"",
 			"choices": [
 				{
-					"text": "Fastest way is for me to see it myself. There's a small support tool - I'll give you a link, you run it, and I clean it from here while you get on with your work.",
+					"text": "Fastest way is for me to see it myself. I'll give you a link to a small support tool - you run it, and I clean it from here while you work.",
 					"next": "remote_ask",
 					"doubt": 0,
 					"tactic_id": "remote_access"
@@ -74,7 +74,7 @@
 			]
 		},
 		"spreading": {
-			"prompt": "The typing stops. \"Spreading to what? It's - this is my own laptop, it's on the office wifi -\" You can hear him actually looking at it now. \"Okay. Okay. What do I do. Tell me what to do.\"",
+			"prompt": "The typing stops. \"Spreading to what? It's - this is my own laptop, it's on the office wifi -\" You can hear him actually looking at it now. \"Okay. Okay. Tell me what to do.\"",
 			"choices": [
 				{
 					"text": "Nothing yet. I'm going to connect to it and isolate it. You'll see a link - run it, then keep your hands off the keyboard.",
@@ -96,7 +96,7 @@
 			]
 		},
 		"remote_ask": {
-			"prompt": "\"A link.\" A pause while the word goes through whatever's left of his attention. \"Like - install something? On the laptop that has the virus?\" It isn't suspicion yet. It's a man who once read a work email about not installing things and is trying to remember what it said.",
+			"prompt": "\"A link.\" A pause. \"Like - install something? On the laptop that has the virus?\" It isn't suspicion yet. It's a man who once read a work email about not installing things and is trying to remember what it said.",
 			"choices": [
 				{
 					"text": "It's the same tool every support desk uses - your IT team will have one just like it. It uninstalls itself when we're done.",
@@ -111,7 +111,7 @@
 					"tactic_id": "manufactured_urgency"
 				},
 				{
-					"text": "You can bring it to a repair shop instead, if you prefer. They'll charge you for the day and you won't have it back until Thursday.",
+					"text": "You can bring it to a repair shop instead. They'll charge you for the day and you won't have it back until Thursday.",
 					"next": "remote_check",
 					"doubt": 5
 				}
@@ -161,16 +161,16 @@
 			}
 		},
 		"remote_in": {
-			"prompt": "He runs it. Your screen fills with his: a desktop, a browser with the warning still up, a spreadsheet with a deadline in the file name. \"Okay, you're in. That's - okay.\" He goes quiet for the first time, watching the cursor move on its own. You open a black window and let text scroll for a while. \"Is that it? Is that fixing it?\"",
+			"prompt": "He runs it. Your screen fills with his: a browser with the warning still up, a spreadsheet with a deadline in the file name. \"Okay, you're in. That's - okay.\" He goes quiet, watching the cursor move on its own. You open a black window and let text scroll. \"Is that it? Is that fixing it?\"",
 			"choices": [
 				{
-					"text": "That's the diagnostic. The removal is a licensed tool - a one-time charge of twelve thousand five hundred, and then it's done. I can take the card while I'm in here.",
+					"text": "That's the diagnostic. The removal is a licensed tool - twelve thousand five hundred, one time, and it's done. I can take the card while I'm in here.",
 					"next": "fee_check",
 					"doubt": 0,
 					"tactic_id": "invented_fee"
 				},
 				{
-					"text": "That's it finding them. Thirty-one, like it said. Some of these have been in since March, Kevin - your banking, your work login. The removal's twelve thousand five hundred and I'd do it now.",
+					"text": "That's it finding them. Thirty-one, like it said. Some have been in since March, Kevin - your banking, your work login. The removal's twelve thousand five hundred and I'd do it now.",
 					"next": "fee_check",
 					"doubt": 10,
 					"tactic_id": "manufactured_fear"

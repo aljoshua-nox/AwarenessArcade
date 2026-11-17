@@ -32,7 +32,7 @@
 			"prompt": "Two rings. \"Marsh residence, good afternoon.\" A voice that has answered a great many phones and expects the caller to state their business. Somewhere near the phone, a drawer opens.",
 			"choices": [
 				{
-					"text": "Good afternoon - is this Mrs. Evelyn Marsh? I'm calling from the regional raffle office. Mrs. Marsh, I'm very pleased to tell you that your entry has been drawn.",
+					"text": "Good afternoon - is this Mrs. Evelyn Marsh? I'm calling from the regional raffle office. I'm very pleased to tell you your entry has been drawn.",
 					"next": "pleased",
 					"doubt": -5,
 					"tactic_id": "authority_impersonation"
@@ -144,7 +144,7 @@
 			}
 		},
 		"agrees": {
-			"prompt": "A longer silence than any so far. \"I see.\" The pen has stopped. \"Insurance on the transfer. Yes. That would be how it's done.\" Thirty years of telling other people to check their figures, and the figure in front of her is four hundred twelve thousand. \"How do I pay it?\"",
+			"prompt": "A long silence. \"I see.\" The pen has stopped. \"Insurance on the transfer. Yes. That would be how it's done.\" Thirty years of telling other people to check their figures, and the figure in front of her is four hundred twelve thousand. \"How do I pay it?\"",
 			"choices": [
 				{
 					"text": "By card is fastest - I'll take the number now and it's done, and the prize goes out this afternoon.",

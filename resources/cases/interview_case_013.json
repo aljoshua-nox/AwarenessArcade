@@ -16,7 +16,7 @@
   "failure_node": "end_stonewalled",
   "nodes": {
     "start": {
-      "prompt": "The lobby of the tower: marble, glass, a desk with nobody at it, and a man in a pressed light-blue polo waiting by the elevator with a lanyard in his hand. He looks at you the way a receptionist looks at a delivery. \"You're the one going door to door. From the barangay, they said.\" A glance at his watch. \"They want me upstairs in ten minutes. You can have nine.\"",
+      "prompt": "The lobby of the tower: marble, glass, and a man in a pressed light-blue polo waiting by the elevator with a lanyard in his hand. He looks at you the way a receptionist looks at a delivery. \"You're the one going door to door. From the barangay, they said.\" A glance at his watch. \"They want me upstairs in ten minutes. You can have nine.\"",
       "choices": [
         {
           "text": "Forty desks on each floor, and you're the one with a card for the elevator. That makes you the one I charge.",
@@ -54,7 +54,7 @@
       ]
     },
     "deny_node": {
-      "prompt": "\"I take transfers. I have never in my life spoken to anybody who did not ask to speak to me - the desk puts them through, and by the time they reach me they want it settled.\" He says it like a fact about a process, which is how he thinks of it. \"Nobody I close ever hears my voice twice.\"",
+      "prompt": "\"I take transfers. I have never in my life spoken to anybody who did not ask to speak to me - the desk puts them through, and by the time they reach me they want it settled. Nobody I close ever hears my voice twice.\"",
       "claim": "Dennis Mercado, on the record: he takes transfers only, and nobody he closes ever hears from him again.",
       "evidence_prompt": true,
       "evidence_hint": "He has just told you the one thing he never does. There is a witness who was called back, and back, and back.",

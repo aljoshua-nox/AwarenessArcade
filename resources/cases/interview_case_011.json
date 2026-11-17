@@ -16,7 +16,7 @@
   "failure_node": "end_stonewalled",
   "nodes": {
     "start": {
-      "prompt": "The fourth floor is quieter than the third. Forty desks, forty headsets, and at the back a desk with nothing on it but a phone and a folder. The woman behind it has silver hair in a low bun and does not stand. \"You have walked up a flight of stairs into {tech_floor}, which is a licensed technical support service.\" She says it the way a clerk reads back an address. \"I would like to know on whose authority.\"",
+      "prompt": "The fourth floor is quieter than the third. At the back, a desk with nothing on it but a phone and a folder. The woman behind it has silver hair in a low bun and does not stand. \"You have walked up a flight of stairs into {tech_floor}, which is a licensed technical support service.\" She says it the way a clerk reads back an address. \"I would like to know on whose authority.\"",
       "choices": [
         {
           "text": "The authority of the people this floor called.",
@@ -52,7 +52,7 @@
       ]
     },
     "deny_node": {
-      "prompt": "\"Nobody on this floor dials out.\" She says it like a fact about the weather. \"Customers call us. We have never made an outbound call in the history of this floor, and you will not find a phone bill that says otherwise.\" She has not looked at the folder once. She is not going to.",
+      "prompt": "\"Nobody on this floor dials out. Customers call us. We have never made an outbound call in the history of this floor, and you will not find a phone bill that says otherwise.\" She has not looked at the folder once. She is not going to.",
       "claim": "Rowena Ocampo, on the record: this floor makes no outbound calls; customers call in.",
       "evidence_prompt": true,
       "evidence_hint": "She has just told you the one thing this floor never does. One of the people this floor called has an account of being called back.",

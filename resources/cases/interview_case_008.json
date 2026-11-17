@@ -26,7 +26,7 @@
       "unfinished": {
         "cooperation": 44,
         "prompt": "\"The recruiter called to close the deal, and then the line cut. Mid-sentence.\" Trish says it with the phone face down on the table, for once. \"I sat there with my notebook. SHORTLISTED at the top, and nothing under it.\" A breath. \"My batchmate Bea told me after - she got hired off the same ad. Nobody paid. She hasn't answered me since.\"",
-        "note": "Your call to her never finished. She found out from Bea what it would have cost, which is why Bea has stopped answering - and why Trish does not know whether she got lucky or the scammers simply gave up on her."
+        "note": "Your call to her never finished. Bea told her what it would have cost, and has not answered her since. Trish does not know whether she got lucky or the scammers simply gave up on her."
       }
     }
   },
@@ -82,7 +82,7 @@
   "failure_node": "end_shutdown",
   "nodes": {
     "intro": {
-      "prompt": "Patricia - \"Trish, please\" - has her phone out before you have sat down, the screenshot already up. \"I know how it looks. I already got the lecture from my mother.\" She turns the phone so you can see it. \"It looked real. That's the thing nobody wants to hear. It looked completely real.\"",
+      "prompt": "Patricia - \"Trish, please\" - has her phone out before you have sat down, the screenshot already up. \"I know how it looks. I already got the lecture from my mother. It looked real. That's the thing nobody wants to hear. It looked completely real.\"",
       "choices": [
         {
           "text": "Then show me what real looked like. Start with the ad.",

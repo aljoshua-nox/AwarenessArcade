@@ -29,10 +29,10 @@
 	},
 	"nodes": {
 		"open": {
-			"prompt": "It rings six times. \"...Hello?\" A voice on the wrong side of a fourteen-hour shift, somewhere with a vending machine humming. He has been awake for twenty hours and has a module due on Friday.",
+			"prompt": "It rings six times. \"...Hello?\" A voice on the wrong side of a fourteen-hour shift. He has been awake for twenty hours and has a module due on Friday.",
 			"choices": [
 				{
-					"text": "Noah Paredes? Your laptop has been flagged - it's been sending data out to an address overseas for the last three days. I need to walk you through shutting that down.",
+					"text": "Noah Paredes? Your laptop has been flagged - it's been sending data to an address overseas for three days. I need to walk you through shutting that down.",
 					"next": "overseas",
 					"doubt": 10,
 					"tactic_id": "manufactured_fear"
@@ -51,7 +51,7 @@
 			]
 		},
 		"errors": {
-			"prompt": "\"Error reports.\" He tries to sit up in whatever chair he's in. \"It's been - yeah, it's been slow. I have a module due Friday.\" A yawn he doesn't cover. \"What do I need to do? Is it quick?\"",
+			"prompt": "\"Error reports. It's been - yeah, it's been slow. I have a module due Friday.\" A yawn he doesn't cover. \"What do I need to do? Is it quick?\"",
 			"choices": [
 				{
 					"text": "Quick if we do it now. It's been trying to lock for two days; the next restart, it will. Is it near you?",
@@ -95,7 +95,7 @@
 			]
 		},
 		"remote_ask": {
-			"prompt": "\"A link.\" He's found the laptop; you hear it open, the fan spinning up. \"We have a whole thing at work about links.\" But he's saying it to himself, not to you, and the laptop is awake now and the module is due Friday.",
+			"prompt": "\"A link.\" You hear the laptop open, the fan spinning up. \"We have a whole thing at work about links.\" But he's saying it to himself, and the module is due Friday.",
 			"choices": [
 				{
 					"text": "If you'd rather not, there's a remote clean we can push from our side without connecting - fifteen hundred, done in five minutes.",
@@ -110,7 +110,7 @@
 					"tactic_id": "manufactured_urgency"
 				},
 				{
-					"text": "Good policy. Ours is different - it's the support tool that came with the machine. You're just letting it run. I'll tell you exactly what you'll see before you see it.",
+					"text": "Good policy. Ours is different - it's the support tool that came with the machine. I'll tell you exactly what you'll see before you see it.",
 					"next": "remote_check",
 					"doubt": -5,
 					"tactic_id": "authority_impersonation"
@@ -132,7 +132,7 @@
 			}
 		},
 		"balks": {
-			"prompt": "\"Wait.\" The fan is still going. \"Why did you call me? I didn't call you. Software doesn't call you.\" It isn't sharp. He's too tired for sharp. But it's the right question, and he's waiting for the answer.",
+			"prompt": "\"Wait. Why did you call me? I didn't call you. Software doesn't call you.\" He's too tired to be sharp. But it's the right question, and he's waiting for the answer.",
 			"choices": [
 				{
 					"text": "Because it's about to lock and you have a module due Friday, Noah. I'm trying to help you. Do you want it or not?",
@@ -161,7 +161,7 @@
 			}
 		},
 		"remote_in": {
-			"prompt": "He clicks it. His screen arrives on yours: a course page, a PDF called ROSTER_WK37, a browser with eleven tabs. \"You're in? Okay.\" You open the black window and let it scroll. He watches it for a while, then stops watching, because he has been awake for twenty hours and the text is soothing. \"Is that - is it finding stuff?\"",
+			"prompt": "He clicks it. His screen arrives on yours: a course page, a PDF called ROSTER_WK37. \"You're in? Okay.\" You open the black window and let it scroll. He watches it for a while, then stops, because he has been awake for twenty hours and the text is soothing. \"Is that - is it finding stuff?\"",
 			"choices": [
 				{
 					"text": "It found it. Old driver, failing for a week - that's your slowness. The repair is a licensed tool, eleven thousand five hundred one-time, and I'll do it now so you're not back here Friday.",
@@ -185,7 +185,7 @@
 			}
 		},
 		"paid": {
-			"prompt": "\"Eleven thousand five hundred.\" He does the math against the end of the month and loses. \"Yeah. Okay. Go ahead.\" He reads a card number out with his eyes closed, and you take it, and you leave the window scrolling for a while so it looks like something is being done. Nothing is. The laptop is exactly as slow as it was, and now somebody else has been through it.",
+			"prompt": "\"Eleven thousand five hundred.\" He does the math against the end of the month and loses. \"Yeah. Okay. Go ahead.\" He reads a card number out with his eyes closed, and you leave the window scrolling so it looks like something is being done. Nothing is. The laptop is exactly as slow as it was, and now somebody else has been through it.",
 			"outcome": "success",
 			"consequence": "I was exhausted. I just wanted the warning gone so I could get back to my module. He was in for ten minutes and I paid him to fix a driver. There was never anything wrong with it.",
 			"payout": 11500
@@ -197,7 +197,7 @@
 			"payout": 1500
 		},
 		"pulls_out": {
-			"prompt": "\"Eleven thousand five hundred.\" He's awake now. It's the number that did it - not the link, not the black window. \"For a driver.\" He reaches over and closes the lid, which cuts the connection, and you're looking at your own desktop. \"I'm going to ask our IT about this in the morning.\" He does. So does the ward clerk, who writes the number down.",
+			"prompt": "\"Eleven thousand five hundred.\" He's awake now. It's the number that did it - not the link, not the black window. \"For a driver.\" He closes the lid, which cuts the connection. \"I'm going to ask our IT about this in the morning.\" He does. So does the ward clerk, who writes the number down.",
 			"outcome": "refused",
 			"consequence": "The price woke me up. Eleven thousand five hundred for a driver - I've paid less for a whole laptop. I shut the lid on him and told IT in the morning; they said give them the number.",
 			"reports": true

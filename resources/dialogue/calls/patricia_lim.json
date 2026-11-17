@@ -54,7 +54,7 @@
 			"prompt": "\"Shortlisted -\" The word does something to her voice. \"Really? Okay. Okay. Thank you po. What - what happens now?\" Behind her a door closes; she has gone somewhere her mother cannot hear.",
 			"choices": [
 				{
-					"text": "Now we get you onboarded. There's a two-day training batch starting Monday, and I'll walk you through the requirements right now - it's quick, promise.",
+					"text": "Now we get you onboarded. There's a two-day training batch starting Monday, and I'll walk you through the requirements now.",
 					"next": "verify",
 					"doubt": -5,
 					"tactic_id": "verification_denial"
@@ -137,7 +137,7 @@
 			]
 		},
 		"verify": {
-			"prompt": "\"Okay.\" You hear her sit down on a bed. \"Tell me what I need to do. I'll do it tonight.\" A notebook opens. She is going to write down every word you say next, and she has already written SHORTLISTED at the top of the page.",
+			"prompt": "\"Okay.\" You hear her sit down on a bed. \"Tell me what I need to do. I'll do it tonight.\" A notebook opens. She has already written SHORTLISTED at the top of the page.",
 			"choices": [
 				{
 					"text": "There's a uniform fee tonight - one thousand - and the training fee on Monday when you come in. Just the uniform for now.",

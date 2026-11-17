@@ -29,7 +29,7 @@
 	},
 	"nodes": {
 		"open": {
-			"prompt": "He answers on the second ring with the name of the courier company, then, when you ask for him: \"Speaking. Make it quick, I have eleven vans out.\" A radio crackles under his voice. He has a pen; he has a screen; he has, at most, four minutes.",
+			"prompt": "He answers on the second ring with the name of the courier company, then, when you ask for him: \"Speaking. Make it quick, I have eleven vans out.\" A radio crackles under his voice. He has, at most, four minutes.",
 			"choices": [
 				{
 					"text": "Hi, Mr. Tolentino - security call from the bank, nothing serious, we just need to verify a couple of transactions.",
@@ -43,7 +43,7 @@
 					"tactic_id": "manufactured_fear"
 				},
 				{
-					"text": "Mr. Tolentino, this is the card fraud team of your bank. I'll be quick. There's a payment on your card from this morning that we put on hold - nine thousand eight hundred at an electronics store. Was that you?",
+					"text": "Mr. Tolentino, this is your bank's card fraud team. I'll be quick. We put a payment on your card on hold this morning - nine thousand eight hundred at an electronics store. Was that you?",
 					"next": "not_me",
 					"doubt": -5,
 					"tactic_id": "authority_impersonation"
@@ -51,7 +51,7 @@
 			]
 		},
 		"not_me": {
-			"prompt": "\"Nine thousand -\" The radio gets muted. \"No. No, that's not me. I'm at work, I've been here since six.\" Something scrapes; he's sitting up. \"Where was it? What store?\"",
+			"prompt": "\"Nine thousand -\" The radio gets muted. \"No. No, that's not me. I'm at work, I've been here since six. Where was it? What store?\"",
 			"choices": [
 				{
 					"text": "That doesn't matter now. What matters is there are two more pending behind it. I need to move fast.",
@@ -60,7 +60,7 @@
 					"tactic_id": "manufactured_urgency"
 				},
 				{
-					"text": "A branch in the city - online order, pick up in store. It hasn't been picked up yet, which is why we could hold it. I can cancel it and the card now, if you bear with me.",
+					"text": "A branch in the city - online order, pick up in store. It hasn't been picked up yet, which is why we could hold it. I can cancel it and the card now.",
 					"next": "cancel",
 					"doubt": -5,
 					"tactic_id": "authority_impersonation"
@@ -73,7 +73,7 @@
 			]
 		},
 		"cloned": {
-			"prompt": "\"Cloned -\" A van door somewhere. \"Wait. Wait. Who is this? Which bank?\" He is not panicking. He's dispatching: get the facts, in order. \"Give me a reference number.\"",
+			"prompt": "\"Cloned - wait. Wait. Who is this? Which bank?\" He is not panicking. He's dispatching: get the facts, in order. \"Give me a reference number.\"",
 			"choices": [
 				{
 					"text": "There isn't time for a reference. Every minute we're talking, they're spending.",
@@ -116,7 +116,7 @@
 			]
 		},
 		"cancel": {
-			"prompt": "\"Cancel it. Cancel the card, whatever you need.\" The radio comes back on low; a driver is asking for him and he tells them to wait. \"Just tell me what to do. I have four minutes.\"",
+			"prompt": "\"Cancel it. Cancel the card, whatever you need.\" A driver is asking for him on the radio; he tells them to wait. \"Just tell me what to do. I have four minutes.\"",
 			"choices": [
 				{
 					"text": "To cancel the payment I need to confirm it's you - the bank will text you a code now. Read it to me and the hold becomes a cancellation.",
@@ -181,7 +181,7 @@
 			}
 		},
 		"paid": {
-			"prompt": "The text arrives on the phone in his other hand. He reads it out clearly, digit by digit, the way he would read an address to a driver, and asks you to confirm it back, and you do. \"Okay. Is it canceled?\" It is not canceled. Twenty-one thousand four hundred goes out of the account against that code - most of the fifteenth's pay - before he has put the radio back on.",
+			"prompt": "The text arrives on the phone in his other hand. He reads it out digit by digit, the way he would read an address to a driver, and you confirm it back. \"Okay. Is it canceled?\" It is not canceled. Twenty-one thousand four hundred goes out of the account against that code - most of the fifteenth's pay - before he has put the radio back on.",
 			"outcome": "success",
 			"consequence": "He had a reference number. He had the store, the amount, all of it. I read him the code like I was confirming a delivery. I've been reading things back to people for thirty years and never once thought about who was on the other end.",
 			"payout": 21400

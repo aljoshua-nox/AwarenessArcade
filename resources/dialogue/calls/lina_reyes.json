@@ -29,7 +29,7 @@
 	},
 	"nodes": {
 		"open": {
-			"prompt": "The shop phone, picked up on the fourth ring over the sound of a machine. \"Reyes Print, hold on -\" The machine stops. \"- sorry. Go ahead.\" She has a pen in her hand already; she was writing a quote when it rang, and she doesn't put it down.",
+			"prompt": "The shop phone, picked up on the fourth ring over the sound of a machine. \"Reyes Print, hold on -\" The machine stops. \"- sorry. Go ahead.\" She was writing a quote when it rang, and she doesn't put the pen down.",
 			"choices": [
 				{
 					"text": "Lina! Congratulations - you won the regional business prize! Do you have a minute?",
@@ -43,7 +43,7 @@
 					"tactic_id": "manufactured_urgency"
 				},
 				{
-					"text": "Is this Lina Reyes? Ma'am Lina, I'm calling from the trade awards raffle - your shop was entered through your supplier account. I'm happy to say it was drawn.",
+					"text": "Is this Lina Reyes? Ma'am Lina, I'm calling from the trade awards raffle - your shop was entered through your supplier account, and it was drawn.",
 					"next": "entered",
 					"doubt": -5,
 					"tactic_id": "authority_impersonation"
@@ -51,7 +51,7 @@
 			]
 		},
 		"entered": {
-			"prompt": "\"Through the supplier.\" The pen keeps moving; she's still writing the quote. \"Which supplier? I have three and I'm behind with two of them.\" Not hostile. Interested in a tired way, the way you would be interested in a bill that might turn out to be a refund.",
+			"prompt": "\"Through the supplier.\" The pen keeps moving. \"Which supplier? I have three and I'm behind with two of them.\" Not hostile. Interested the way you would be in a bill that might turn out to be a refund.",
 			"choices": [
 				{
 					"text": "The paper supplier - they enter every trade account in the annual raffle. Yours came out. It's a hundred fifty thousand, for equipment.",
@@ -108,14 +108,14 @@
 					"tactic_id": "manufactured_urgency"
 				},
 				{
-					"text": "Anything for the business - a machine, a renovation. It's paid directly to you, not the supplier; you spend it however you like. There's one form and a release fee, and it's yours.",
+					"text": "Anything for the business - a machine, a renovation. It's paid directly to you; you spend it however you like. There's one form and a release fee, and it's yours.",
 					"next": "fee",
 					"doubt": 0
 				}
 			]
 		},
 		"fee": {
-			"prompt": "\"A release fee.\" Back to the pen. She is writing the number down as you say it. \"Ten thousand.\" A breath. \"That's - okay. That's less than one print run. What's it for?\"",
+			"prompt": "\"A release fee.\" She writes the number down as you say it. \"Ten thousand. That's - okay. That's less than one print run. What's it for?\"",
 			"choices": [
 				{
 					"text": "It's the transfer bond - it covers the payment insurance, and it comes back to you with the prize. Everybody pays it. It isn't ours.",
@@ -152,10 +152,10 @@
 			}
 		},
 		"balks": {
-			"prompt": "\"Wait.\" The pen is down now. \"If it's insurance on a payment to me, why am I the one paying it? Just deduct it.\" Behind her a customer comes in; she doesn't look up. \"Go ahead. Deduct it from the hundred fifty and send me the rest.\"",
+			"prompt": "\"Wait.\" The pen is down now. \"If it's insurance on a payment to me, why am I the one paying it? Deduct it from the hundred fifty and send me the rest.\"",
 			"choices": [
 				{
-					"text": "I would if I could - it's the bank's rule, not ours. The bond has to clear from the recipient's side or the transfer gets flagged. It's a hassle for everybody.",
+					"text": "I would if I could - it's the bank's rule, not ours. The bond has to clear from the recipient's side or the transfer gets flagged.",
 					"next": "last_check",
 					"doubt": 10,
 					"tactic_id": "authority_impersonation"

@@ -63,7 +63,7 @@ const TECH_FLOOR_NAME := "Summit Technical Services"
 # move, which is why the text and the bars disagreed.
 const REPORTS_TO_PULL_LINE := 3
 # How long the shift is. The shift board on the floor prints it.
-const SHIFT_SECONDS := 360.0
+const SHIFT_SECONDS := 420.0
 
 # Prologue (scam-call sim) state
 var calls_made: int = 0
@@ -113,7 +113,7 @@ var interviewed_people: Array[String] = []
 const OUTCOME_HESITANT := "hesitant"
 var interview_outcomes: Dictionary = {}
 
-# The investigation's pressure. The prologue has a six-minute shift; the
+# The investigation's pressure. The prologue has a seven-minute shift; the
 # investigation has a case with this many statements in it. A victim or a
 # witness costs one when their interview reaches an ending - not when they
 # refuse at the door for want of standing - and the suspects and directors

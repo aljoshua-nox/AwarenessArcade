@@ -21,9 +21,10 @@ catalogue, the case journal, and the Spot the Scam messages.
 
 You may share and adapt it with credit, but not for commercial purposes.
 
-The twelve AI-generated character portraits in `assets/art/portraits/` (listed in
-`CREDITS.md`) fall under the same CC BY-NC 4.0 terms, to the extent that the team holds any
-rights in them.
+The game's logo (`logo.png`) and the twelve character portraits in `assets/art/portraits/`
+that are listed in `CREDITS.md` as AI-generated were all made with ChatGPT's image
+generation. They fall under the same CC BY-NC 4.0 terms, to the extent that the team holds
+any rights in them.
 
 ## 3. Third-party assets - their own licenses
 
